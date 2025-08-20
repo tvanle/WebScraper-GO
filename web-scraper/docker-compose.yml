@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  web-scraper:
+    build: .
+    container_name: web-scraper
+    volumes:
+      - ./output:/root/output
+      - ./configs:/root/configs
+      - ./examples:/root/examples
+    environment:
+      - SCRAPER_WORKERS=10
+      - SCRAPER_TIMEOUT=30s
+      - SCRAPER_RATE_LIMIT=10
+    command: [
+      "--url", "https://example.com",
+      "--selector", "title,h1",
+      "--output", "/root/output/results.json",
+      "--workers", "5"
+    ]
+    
+  # Optional: Redis for caching (future enhancement)
+  redis:
+    image: redis:7-alpine
+    container_name: scraper-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+
+  # Optional: PostgreSQL for storing results (future enhancement)
+  postgres:
+    image: postgres:15-alpine
+    container_name: scraper-db
+    environment:
+      POSTGRES_DB: scraper
+      POSTGRES_USER: scraper
+      POSTGRES_PASSWORD: scraper_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  redis_data:
+  postgres_data:

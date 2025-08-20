@@ -1,0 +1,13 @@
+# Example URLs file for batch scraping
+# Lines starting with # are comments
+
+https://example.com
+https://example.org
+https://example.net
+https://golang.org
+https://github.com
+https://stackoverflow.com
+https://news.ycombinator.com
+https://reddit.com
+https://medium.com
+https://dev.to

@@ -1,0 +1,121 @@
+scraper:
+  concurrent_workers: 10
+  timeout: 30s
+  retry:
+    max_attempts: 3
+    initial_delay: 1s
+    max_delay: 30s
+    multiplier: 2
+  rate_limit:
+    requests_per_second: 10
+    burst: 20
+  headers:
+    User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+    Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8"
+    Accept-Language: "en-US,en;q=0.5"
+    Accept-Encoding: "gzip, deflate, br"
+    DNT: "1"
+    Connection: "keep-alive"
+    Upgrade-Insecure-Requests: "1"
+
+selectors:
+  default:
+    - name: "title"
+      selector: "title"
+      type: "css"
+      attribute: "text"
+    - name: "meta_description"
+      selector: "meta[name='description']"
+      type: "css"
+      attribute: "content"
+    - name: "h1"
+      selector: "h1"
+      type: "css"
+      attribute: "text"
+      multiple: true
+    - name: "images"
+      selector: "img"
+      type: "css"
+      attribute: "src"
+      multiple: true
+    - name: "links"
+      selector: "a[href]"
+      type: "css"
+      attribute: "href"
+      multiple: true
+
+  ecommerce:
+    - name: "product_title"
+      selector: "h1.product-title, h1#product-title, h1[itemprop='name']"
+      type: "css"
+      attribute: "text"
+    - name: "price"
+      selector: ".price, .product-price, span[itemprop='price']"
+      type: "css"
+      attribute: "text"
+    - name: "description"
+      selector: ".product-description, div[itemprop='description']"
+      type: "css"
+      attribute: "text"
+    - name: "images"
+      selector: ".product-image img, .gallery img"
+      type: "css"
+      attribute: "src"
+      multiple: true
+    - name: "rating"
+      selector: ".rating, .stars, span[itemprop='ratingValue']"
+      type: "css"
+      attribute: "text"
+    - name: "availability"
+      selector: ".availability, .stock-status, span[itemprop='availability']"
+      type: "css"
+      attribute: "text"
+
+  news:
+    - name: "headline"
+      selector: "h1.headline, h1.article-title, h1[itemprop='headline']"
+      type: "css"
+      attribute: "text"
+    - name: "author"
+      selector: ".author, .byline, span[itemprop='author']"
+      type: "css"
+      attribute: "text"
+    - name: "publish_date"
+      selector: ".publish-date, time[itemprop='datePublished']"
+      type: "css"
+      attribute: "text"
+    - name: "content"
+      selector: ".article-content p, .story-body p"
+      type: "css"
+      attribute: "text"
+      multiple: true
+    - name: "tags"
+      selector: ".tags a, .topics a"
+      type: "css"
+      attribute: "text"
+      multiple: true
+
+export:
+  format: "json"
+  pretty: true
+  output_dir: "./output"
+  
+  json:
+    indent: "  "
+    escape_html: false
+  
+  csv:
+    delimiter: ","
+    quote: '"'
+    headers: true
+  
+  xml:
+    root_element: "results"
+    item_element: "item"
+    pretty: true
+
+logging:
+  level: "info"
+  format: "json"
+  output: "stdout"
+  file: "scraper.log"
