@@ -1,0 +1,90 @@
+# Go build artifacts
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Build directories
+/bin/
+/build/
+/dist/
+
+# Vendor (uncomment if you vendor deps)
+# /vendor/
+
+# Module download cache (generally outside repo, but keep just in case)
+/go.sum.work
+
+# Coverage & profiling
+coverage.*
+*.cover
+*.coverprofile
+*.cov
+cover.out
+profile.out
+
+# Logs & temp files
+*.log
+*.tmp
+*.swp
+*.swo
+
+# IDE / Editor
+.vscode/
+.idea/
+*.iml
+*.code-workspace
+
+# OS generated
+.DS_Store
+Thumbs.db
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Local config overrides
+config.local.yaml
+configs/*.local.*
+
+# Caches
+.cache/
+.tmp/
+/go-build/
+.air/
+
+# Air live-reload config
+.air.toml
+
+# Generated data / exports (adjust if you want to keep results)
+exports/
+exported/
+
+# Archive files
+*.tar
+*.gz
+*.zip
+
+# Claude / AI assistant working directory
+claude/
+./claude/
+
+# Misc
+nohup.out
+
+# If you add a web UI build later
+web/dist/
+web/node_modules/
+
+# Node modules if any auxiliary tooling appears
+node_modules/
+
+# Ignore example outputs
+examples/output/
+
+# Temporary scratch files
+scratch.*
